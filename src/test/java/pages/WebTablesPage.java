@@ -3,6 +3,7 @@ package pages;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class WebTablesPage {
@@ -18,6 +19,8 @@ public class WebTablesPage {
 
     public void clickAdd(){
         System.out.println("Bulunan Değer : " + addButton.text());
+        addButton.scrollIntoView(true);
+        addButton.shouldBe(visible);
         addButton.click();
     }
 
@@ -42,7 +45,9 @@ public class WebTablesPage {
                 "//div[text()='" + mail + "']/ancestor::div[@role='row']//span[@title='Edit']"
         );
 
-        editButton.scrollIntoView(true).click();
+        editButton.scrollIntoView(true);
+        editButton.shouldBe(visible);
+        editButton.click();
     }
 
     public void updateSalaryAndDepartment(String newSalary, String newDept) {
